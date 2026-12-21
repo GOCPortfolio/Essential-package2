@@ -1,8 +1,8 @@
-> **SAMPLE / DEMO COPY.** Standalone copy with its own Google Sheet backend and GitHub repo (`GOCPortfolio/Essential-package2`), separate from the original project.
+> **SAMPLE / DEMO COPY.** Standalone copy with its own Google Sheet backend and GitHub repo (`GOCPortfolio/Essential-package2`), separate from the original project. Date, venue and contact are sample details.
 
 # Esther & Joseph | #EJ27 wedding invitation
 
-Saturday, 18th December 2027 · Caritas Event Centre, Ikorudu, Lagos
+Saturday, 18th December 2027 · Grand Pavilion Event Centre, Port Harcourt (sample venue)
 
 ## Files
 | File | What it is |

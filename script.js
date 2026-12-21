@@ -8,11 +8,10 @@ const CONFIG = {
   siteUrl: "https://gocportfolio.github.io/Essential-package2/",
 
   couple: { altNames: "Esther and Joseph" },
-  bride:  { title: "Miss", given: "Esther", surname: "Ifekoya", hero: "Esther", parents: "Daughter of Pst Stephen Ifekoya and Dr Kelechi Ifekoya" },
-  groom:  { title: "Mr",   given: "Joseph", surname: "Omoruyi", hero: "Joseph", parents: "Son of Mr Reuben Omoruyi and Mrs Mercy Omoruyi" },
+  bride:  { title: "", given: "Esther", surname: "Ifekoya", hero: "Esther", parents: "Daughter of Pst Stephen Ifekoya and Dr Kelechi Ifekoya" },
+  groom:  { title: "",   given: "Joseph", surname: "Omoruyi", hero: "Joseph", parents: "Son of Mr Reuben Omoruyi and Mrs Mercy Omoruyi" },
   card: {
-    request: "joyfully invite you to celebrate the white wedding of their beloved children",
-    closing: "As they begin a lifetime of love, laughter and togetherness"
+    invite: "You are invited to the white wedding of"
   },
   seal:   { letters: "EJ" },
   hashtag: "#EJ27",
@@ -25,7 +24,7 @@ const CONFIG = {
     short: "18 \u00B7 12 \u00B7 2027",
     time: "10:00 AM",
     tz: "WAT",
-    city: "Lagos, Nigeria",
+    city: "Port Harcourt, Nigeria",
     calendarTitle: "Wedding of Esther & Joseph",
     icsFile: "esther-and-joseph-wedding.ics"
   },
@@ -41,14 +40,14 @@ const CONFIG = {
 
   // Both events are in the same centre, in different halls
   centre: {
-    name: "Caritas Event Centre",
-    address: "Ibeshe Tuntun Road, Ebute Ikorudu, Lagos, Nigeria",
-    mapQuery: "Caritas Event Centre, Ibeshe Tuntun Road, Ebute Ikorudu, Lagos, Nigeria",
+    name: "Grand Pavilion Event Centre",
+    address: "Ada George Road, Port Harcourt, Rivers State, Nigeria",
+    mapQuery: "Ada George Road, Port Harcourt, Rivers State, Nigeria",
     mapsUrl: ""                                         // optional: paste a Google Maps share link here to use it for the buttons
   },
   venues: [
-    { role: "Vow Ceremony", hall: "Ciyona Lakeview", time: "10:00 AM", icon: "rings" },
-    { role: "Reception",    hall: "Omega Hall",      time: "12:00 PM", icon: "glasses" }
+    { role: "Vow Ceremony", hall: "Garden Terrace", time: "10:00 AM", icon: "rings" },
+    { role: "Reception",    hall: "Crystal Hall",     time: "12:00 PM", icon: "glasses" }
   ],
 
   father: { name: "", role: "" },                      // PLACEHOLDER: fill to show the "Father of the Day" section
@@ -76,9 +75,9 @@ const CONFIG = {
     maxGuests: 10,
     passPrefix: "EJ",
     qrMode: "url",                       // "url" = scanning with any phone camera opens the check-in page; "code" = QR holds only the code
-    whatsapp: "2349028058861",           // international format, no +
-    call: "+2349028058861",
-    contactName: "Edith Ighodaro"
+    whatsapp: "2348027134537",           // international format, no +
+    call: "+2348027134537",
+    contactName: "G.O.C Studio"
   },
 
   gifts: {                                // PLACEHOLDER: fill in to show the "Gifts" section
@@ -89,10 +88,7 @@ const CONFIG = {
   },
 
   faq: [
-    { q: "What is the dress code?", a: ["We would love to see you in the colours of the day:"], swatches: true },
-    { q: "Where exactly is the venue?", a: ["The vow ceremony (Ciyona Lakeview, 10:00 AM) and the reception (Omega Hall, 12:00 PM) are both at Caritas Event Centre, Ibeshe Tuntun Road, Ebute Ikorudu, Lagos, in different halls of the same centre."] },
-    { q: "Where can I park?", a: ["Parking details will be shared closer to the day. Please contact the person below if you need help on arrival."] },
-    { q: "Where can I stay?", a: ["For hotel suggestions near the venue, please contact the person below and we will gladly help."] },
+    { q: "Where can I park?", a: ["Parking is available at the event centre."] },
     { q: "Who can I contact?", a: [{ text: "{contactName}: " }, { phone: true }] },
     { q: "How does my QR pass work?", a: ["When you RSVP and accept, you receive a personal QR pass. Save or screenshot it, and show it at the entrance on the wedding day so our team can confirm your invitation quickly."] },
     { q: "Who created this beautiful wedding website?", a: [
@@ -566,14 +562,6 @@ const QR = (function () {
   /* ==========================================================
      TIMELINE + VENUE
      ========================================================== */
-  const tl = $('#tl');
-  V.forEach(v => {
-    const li = el('li', 'tl-item'); const dot = el('div', 'tl-dot'); dot.innerHTML = ICON(v.icon || 'rings');
-    const card = el('div', 'tl-card'); card.append(el('p', 'tl-time', v.time + ' ' + C.date.tz), el('h3', 'tl-title', v.role), el('p', 'tl-where', v.hall + ', ' + CE.name));
-    li.append(dot, card); tl.append(li);
-  });
-  $('#tlNote').textContent = 'Both events take place at ' + CE.name + ', in different halls of the same centre.';
-
   $('#vmName').textContent = CE.name; $('#vmAddr').textContent = CE.address;
   const vl = $('#venueList');
   V.forEach(v => {
@@ -772,13 +760,12 @@ const QR = (function () {
      ========================================================== */
   const par = $$('[data-par]').map(n => ({ n, sp: parseFloat(n.dataset.par), top: 0, h: 0, cur: 0, hero: !!n.closest('#hero') }));
   const bar = $('#progress span'), heroInner = $('#heroInner'), heroEl = $('#hero');
-  const union = $('#unionTrack'), stick = $('#unionStick'), ringL = $('#ringL'), ringR = $('#ringR'), spark = $('#uSpark'), tlEl = $('#tl');
-  let vh = innerHeight, docH = 1, unionTop = 0, unionH = 1, tlTop = 0, tlH = 1, burstDone = false;
+  const union = $('#unionTrack'), stick = $('#unionStick'), ringL = $('#ringL'), ringR = $('#ringR'), spark = $('#uSpark');
+  let vh = innerHeight, docH = 1, unionTop = 0, unionH = 1, burstDone = false;
   function measure() {
     vh = innerHeight; docH = document.documentElement.scrollHeight;
     par.forEach(o => { const t = o.n.style.transform; o.n.style.transform = ''; const r = o.n.getBoundingClientRect(); o.top = r.top + scrollY; o.h = r.height; o.n.style.transform = t; });
     const ur = union.getBoundingClientRect(); unionTop = ur.top + scrollY; unionH = ur.height;
-    const tr = tlEl.getBoundingClientRect(); tlTop = tr.top + scrollY; tlH = tr.height;
   }
   addEventListener('resize', measure); addEventListener('load', measure); setTimeout(measure, 600); setTimeout(measure, 2500);
   let mouseX = 0, mouseY = 0, tmx = 0, tmy = 0;
@@ -814,8 +801,6 @@ const QR = (function () {
         if (b >= .98 && !burstDone) { burstDone = true; const r = stick.getBoundingClientRect(); petals.burst(innerWidth / 2, r.top + r.height * .6, 30); }
         if (b < .5) burstDone = false;
       }
-      // timeline line fill
-      tlEl.style.setProperty('--tp', clamp((y + vh * .62 - tlTop) / Math.max(1, tlH), 0, 1).toFixed(3));
       // ribbon speed follows scroll
       mqX -= (.7 + Math.abs(vel) * .45) * dt; if (mqX <= -mqW) mqX += mqW; mqTrack.style.transform = 'translate3d(' + mqX.toFixed(1) + 'px,0,0)';
       petals.setVel(vel); petals.frame(dt);
@@ -823,7 +808,7 @@ const QR = (function () {
     requestAnimationFrame(frame);
   }
   if (reduceMotion) {
-    stick.style.setProperty('--a', 1); stick.style.setProperty('--b', 1); stick.style.setProperty('--c', 1); setRings(1); tlEl.style.setProperty('--tp', 1);
+    stick.style.setProperty('--a', 1); stick.style.setProperty('--b', 1); stick.style.setProperty('--c', 1); setRings(1);
     addEventListener('scroll', () => { bar.style.transform = 'scaleX(' + clamp(scrollY / Math.max(1, docH - vh), 0, 1) + ')'; }, { passive: true });
   }
   setRings(0);
